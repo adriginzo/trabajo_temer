@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -8,13 +7,14 @@
     <meta name="author" content="Adrián Ginzo Graña">
     <meta name="author" content="Marta López Rodríguez">
     <meta name="author" content="Gabriela Roche Díaz">
-    <title>Planificador de Escapada | SendasCV</title>
+    <title>Inscripción Guiada | SendasCV</title>
 
     <link rel="stylesheet" href="../CSS/global.css">
     <link rel="stylesheet" href="../CSS/inscripcion.css">
     <link rel="icon" href="../assets/img/icon.jpg" type="image/png">
 
-    <script src="../JS/inscripcion.js"></script>
+    <script src="../JS/index.js"></script>
+    <script src="../JS/inscripcion.js" defer></script>
 </head>
 
 <body>
@@ -27,10 +27,129 @@
         <a href="../index.html">Inicio</a>
         <a href="../HTML/rutas.html">Catálogo de Rutas</a>
         <a href="../HTML/itinerario.html">Planificador de Escapada</a>
-        <a href="../HTML/inscripcion.html"class="activo">Inscripción Guiada</a>
+        <a href="../HTML/inscripcion.html" class="activo">Inscripción Guiada</a>
         <button type="button" id="btn-contraste">Alto Contraste</button>
         <button type="button" id="btn-lectura" aria-pressed="false">Escuchar Página</button>
     </nav>
+
+    <main id="contenido-principal">
+
+        <h2>Inscripción a Rutas Guiadas</h2>
+        <p class="intro-inscripcion">
+            Participa en nuestras salidas guiadas gratuitas y descubre los espacios naturales de la Comunitat Valenciana de forma sostenible y responsable.
+        </p>
+
+        <form id="formulario-inscripcion">
+
+            <!-- Datos de la inscripción -->
+            <fieldset>
+                <legend>Datos personales</legend>
+
+                <div class="campo-formulario">
+                    <label for="nombre">Nombre y apellidos:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+            </fieldset>
+
+            <!-- Selección de la ruta -->
+            <fieldset>
+                <legend>Datos de la ruta</legend>
+
+                <div class="campo-formulario">
+                    <label for="ruta">Ruta guiada:</label>
+                    <select id="ruta" name="ruta" required>
+                        <option value="">Selecciona una ruta</option>
+                        <option value="Pico Penyagolosa">Pico Penyagolosa (Castellón)</option>
+                        <option value="Desierto de las Palmas">Desierto de las Palmas (Castellón)</option>
+                        <option value="Parque Natural de L'Albufera">Parque Natural de L'Albufera (València)</option>
+                        <option value="Puentes Colgantes de Chulilla">Puentes Colgantes de Chulilla (València)</option>
+                        <option value="Carrascal de la Font Roja">Carrascal de la Font Roja (Alicante)</option>
+                        <option value="Parque Natural de Serra Gelada">Parque Natural de Serra Gelada (Alicante)</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="fecha">Fecha de salida:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="plazas">Número de plazas:</label>
+                    <input type="number" id="plazas" name="plazas" min="1" max="10" value="1" required>
+                </div>
+            </fieldset>
+
+            <!-- Medio de transporte -->
+            <fieldset>
+                <legend>Medio de transporte</legend>
+
+                <p>¿Cómo vas a desplazarte hasta el inicio de la ruta?</p>
+
+                <p>
+                    <input type="radio" id="coche" name="transporte" value="Coche" required>
+                    <label for="coche">Voy en coche</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="publico" name="transporte" value="Transporte público">
+                    <label for="publico">Transporte público</label>
+                </p>
+
+                <!-- Bloque para compartir coche -->
+                <div id="opcion-coche" class="aviso-transporte">
+                    <h3>Comparte tu vehículo</h3>
+                    <p>Compartir coche ayuda a reducir las emisiones de CO₂ y evita la saturación de los espacios naturales.</p>
+
+                    <input type="checkbox" id="compartir" name="compartir">
+                    <label for="compartir">Dispongo de plazas libres para otros excursionistas.</label>
+                </div>
+
+                <!-- Bloque de información de transporte público -->
+                <div id="opcion-publico" class="aviso-transporte">
+                    <h3>Alternativas de transporte público</h3>
+                    <p>Consulta las siguientes conexiones y sus horarios antes de realizar la ruta:</p>
+
+                    <ul>
+                        <li><strong>Castellón:</strong> trenes hacia Benicàssim y autobuses hacia Vistabella del Maestrat.</li>
+                        <li><strong>València:</strong> autobuses hacia El Saler, El Palmar y Chulilla.</li>
+                        <li><strong>Alicante:</strong> trenes hacia Alcoi y líneas de TRAM en dirección a l'Alfàs del Pi.</li>
+                    </ul>
+                </div>
+
+            </fieldset>
+
+            <!-- Normativa de turismo sostenible -->
+            <fieldset>
+                <legend>Normativa de turismo responsable</legend>
+
+                <ul>
+                    <li>Respetar la flora y la fauna de los espacios naturales.</li>
+                    <li>No desechar residuos durante la excursión.</li>
+                    <li>Permanecer dentro de los senderos señalizados.</li>
+                    <li>Seguir las indicaciones del guía durante toda la ruta.</li>
+                </ul>
+
+                <p>
+                    <input type="checkbox" id="normativa" name="normativa">
+                    <label for="normativa">He leído y acepto las normas de turismo responsable.</label>
+                </p>
+            </fieldset>
+
+            <p id="aviso-error"></p>
+
+            <button type="submit" class="boton">Confirmar inscripción</button>
+
+        </form>
+
+        <!-- Zona donde se añadirá la tarjeta de confirmación -->
+        <div id="confirmacion"></div>
+
+    </main>
 
     <footer>
         <p>SendasCV - Proyecto TEMER 2026 (UPV)</p>
