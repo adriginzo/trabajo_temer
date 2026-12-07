@@ -1,0 +1,120 @@
+.intro-inscripcion {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+#formulario-inscripcion {
+    width: 100%;
+    max-width: 800px;
+    background-color: white;
+    border: 2px solid #1b5e20;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+fieldset {
+    border: 1px solid #1b5e20;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+legend {
+    color: #1b5e20;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 5px 10px;
+}
+
+.campo-formulario {
+    margin-bottom: 15px;
+}
+
+.campo-formulario label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #3c3c3c;
+    font-size: 15px;
+    background-color: #f4f7f4;
+    box-sizing: border-box;
+}
+
+.aviso-transporte {
+    background-color: #e8f5e9;
+    border-left: 5px solid #1b5e20;
+    padding: 12px 15px;
+    margin-top: 15px;
+}
+
+.aviso-transporte h3 {
+    color: #1b5e20;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#opcion-coche,
+#opcion-publico {
+    display: none;
+}
+
+#aviso-error {
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+#formulario-inscripcion .boton {
+    cursor: pointer;
+}
+
+#confirmacion {
+    width: 100%;
+    max-width: 800px;
+}
+
+.pase-ecoturista {
+    background-color: #e8f5e9;
+    border: 2px solid #1b5e20;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.pase-ecoturista h3 {
+    color: white;
+    background-color: #1b5e20;
+    padding: 10px 15px;
+    margin-top: 0;
+}
+
+.pase-ecoturista p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Alto contraste */
+body.alto-contraste #formulario-inscripcion,
+body.alto-contraste .aviso-transporte,
+body.alto-contraste .pase-ecoturista,
+body.alto-contraste .campo-formulario input,
+body.alto-contraste .campo-formulario select {
+    background-color: #111111;
+    border-color: yellow;
+    color: yellow;
+}
+
+body.alto-contraste fieldset,
+body.alto-contraste legend {
+    border-color: yellow;
+    color: yellow;
+}
+
+body.alto-contraste #aviso-error {
+    color: yellow;
+}
