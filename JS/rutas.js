@@ -1,3 +1,4 @@
+
 const formFiltros = document.getElementById('rutas-form-filtros');
 const tbody = document.getElementById('rutas-cuerpo');
 const outputResumen = document.getElementById('rutas-resumen');
@@ -5,17 +6,18 @@ const pSinResultados = document.getElementById('rutas-sin-resultados');
 const celdaTotalKm = document.getElementById('rutas-total-km');
 const iframeMapa = document.getElementById('rutas-mapa');
 const tituloMapa = document.getElementById('rutas-mapa-titulo');
-const thead = document.querySelector('#rutas-tabla thead');
-const nav = document.querySelector('nav');
 const btnContraste = document.getElementById('btn-contraste');
 const btnLectura = document.getElementById('btn-lectura');
 const filas = document.querySelectorAll('.rutas-fila');
+const botonesOrden = document.querySelectorAll('#rutas-tabla thead button');
+const cabeceras = document.querySelectorAll('#rutas-tabla thead th');
 
-// Variables de estado
+// ---------- Variables de estado ----------
 let filaSeleccionada = null;
 let contrasteActivo = false;
 let criterioOrden = '';
 let ordenAscendente = true;
+
 
 function aplicarFiltros() {
     const provinciaElegida = formFiltros.querySelector('input[name="provincia"]:checked').value;
@@ -25,183 +27,164 @@ function aplicarFiltros() {
     let kmTotales = 0;
 
     filas.forEach(function (fila) {
-    const cumpleProvincia = provinciaElegida === 'todas' || fila.dataset.provincia === provinciaElegida;
-    const cumpleAfluencia = !evitarSaturadas || fila.dataset.afluencia !== 'alta';
+        const cumpleProvincia = provinciaElegida === 'todas' || fila.dataset.provincia === provinciaElegida;
+        const cumpleAfluencia = !evitarSaturadas || fila.dataset.afluencia !== 'alta';
 
-    if (cumpleProvincia && cumpleAfluencia) {
-        fila.hidden = false;
-        visibles += 1;
-        kmTotales += Number(fila.dataset.km);
-    } else {
-        fila.hidden = true;
-        // Si la fila activa queda oculta, limpiamos la selección
-        if (fila === filaSeleccionada) {
-        fila.classList.remove('rutas-fila-activa');
-        filaSeleccionada = null;
+        if (cumpleProvincia && cumpleAfluencia) {
+            // Cadena vacía: la fila vuelve a su presentación por defecto
+            fila.style.display = '';
+            visibles += 1;
+            kmTotales += Number(fila.dataset.km);
+        } else {
+            // display none: la fila desaparece y no ocupa espacio
+            fila.style.display = 'none';
+
+            // Si la fila seleccionada queda oculta, se quita la selección
+            if (fila === filaSeleccionada) {
+                fila.setAttribute('class', 'rutas-fila');
+                filaSeleccionada = null;
+            }
         }
-    }
     });
 
     outputResumen.textContent = `Mostrando ${visibles} de ${filas.length} rutas · ${kmTotales} km`;
     celdaTotalKm.textContent = kmTotales;
+
     if (visibles === 0) {
-        pSinResultados.hidden = false;
+        pSinResultados.style.display = 'block';
     } else {
-        pSinResultados.hidden = true;
+        pSinResultados.style.display = 'none';
     }
 }
 
-formFiltros.addEventListener('change', aplicarFiltros);
+// El evento input salta cada vez que cambia un control del formulario
+formFiltros.addEventListener('input', aplicarFiltros);
 
-function ordenarPor(criterio, boton) {
-  if (criterioOrden === criterio) {
-    ordenAscendente = !ordenAscendente;
-  } else {
-    ordenAscendente = true;
-    criterioOrden = criterio;
-  }
 
-  const arrayFilas = [];
-  filas.forEach(function (fila) {
-    arrayFilas.push(fila);
-  });
-
-arrayFilas.sort(function (a, b) {
-    const valorA = Number(a.dataset[criterio]);
-    const valorB = Number(b.dataset[criterio]);
-    const diferencia = valorA - valorB;
-
-    if (ordenAscendente) {
-        return diferencia;
+function ordenarPor(criterio, thPulsado) {
+    // Mismo criterio: se invierte el sentido. Criterio nuevo: ascendente.
+    if (criterioOrden === criterio) {
+        ordenAscendente = !ordenAscendente;
     } else {
-        return -diferencia;
+        criterioOrden = criterio;
+        ordenAscendente = true;
     }
-});
 
-    arrayFilas.forEach(function (fila) {
-    tbody.appendChild(fila);
+    // Copia de las filas en un vector que se irá vaciando
+    const pendientes = [];
+    filas.forEach(function (fila) {
+        pendientes.push(fila);
     });
 
-    const todosLosTh = thead.querySelectorAll('th');
-    todosLosTh.forEach(function (th) {
-        th.classList.remove('orden-asc');
-        th.classList.remove('orden-desc');
+    // Ordenación por selección: en cada vuelta se busca la fila con el
+    // valor menor (o mayor si el orden es descendente), se mueve al final
+    // del tbody con appendChild y se quita del vector con splice.
+    while (pendientes.length > 0) {
+        let posElegida = 0;
+
+        for (let i = 1; i < pendientes.length; i++) {
+            const valorActual = Number(pendientes[i].dataset[criterio]);
+            const valorElegido = Number(pendientes[posElegida].dataset[criterio]);
+
+            if (ordenAscendente && valorActual < valorElegido) {
+                posElegida = i;
+            }
+            if (!ordenAscendente && valorActual > valorElegido) {
+                posElegida = i;
+            }
+        }
+
+        // appendChild con un nodo que ya está en el DOM lo cambia de sitio
+        tbody.appendChild(pendientes[posElegida]);
+        pendientes.splice(posElegida, 1);
+    }
+
+    // Indicador visual del orden (las flechas las pone rutas.css)
+    cabeceras.forEach(function (th) {
+        th.removeAttribute('class');
     });
 
-    const thActual = boton.parentElement;
     if (ordenAscendente) {
-        thActual.classList.add('orden-asc');
+        thPulsado.setAttribute('class', 'orden-asc');
     } else {
-        thActual.classList.add('orden-desc');
+        thPulsado.setAttribute('class', 'orden-desc');
     }
 }
 
-thead.addEventListener('click', function (event) {
-  if (event.target.dataset.orden) {
-    ordenarPor(event.target.dataset.orden, event.target);
-  }
+// Cada botón de la cabecera ordena por su atributo data-orden
+botonesOrden.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+        ordenarPor(boton.dataset.orden, boton.parentElement);
+    });
 });
 
 
 function actualizarMapa(fila) {
-  const lat = Number(fila.dataset.lat);
-  const lon = Number(fila.dataset.lon);
+    const lat = Number(fila.dataset.lat);
+    const lon = Number(fila.dataset.lon);
 
-  const oeste = (lon - 0.05).toFixed(4);
-  const este = (lon + 0.05).toFixed(4);
-  const sur = (lat - 0.03).toFixed(4);
-  const norte = (lat + 0.03).toFixed(4);
+    // Recuadro del mapa alrededor del punto de inicio de la ruta
+    const oeste = (lon - 0.05).toFixed(4);
+    const este = (lon + 0.05).toFixed(4);
+    const sur = (lat - 0.03).toFixed(4);
+    const norte = (lat + 0.03).toFixed(4);
 
-  iframeMapa.src = `https://www.openstreetmap.org/export/embed.html?bbox=${oeste},${sur},${este},${norte}&layer=mapnik&marker=${lat},${lon}`;
-  tituloMapa.textContent = `Ubicación: ${fila.dataset.nombre}`;
+    iframeMapa.src = `https://www.openstreetmap.org/export/embed.html?bbox=${oeste},${sur},${este},${norte}&layer=mapnik&marker=${lat},${lon}`;
+    tituloMapa.textContent = `Ubicación: ${fila.dataset.nombre}`;
 }
-
 
 function seleccionarFila(fila) {
-  if (filaSeleccionada) {
-    filaSeleccionada.classList.remove('rutas-fila-activa');
-  }
-  fila.classList.add('rutas-fila-activa');
-  filaSeleccionada = fila;
-  actualizarMapa(fila);
+    // Se quita el resaltado de la fila anterior
+    if (filaSeleccionada) {
+        filaSeleccionada.setAttribute('class', 'rutas-fila');
+    }
+
+    fila.setAttribute('class', 'rutas-fila rutas-fila-activa');
+    filaSeleccionada = fila;
+    actualizarMapa(fila);
 }
 
-tbody.addEventListener('click', function (event) {
-    const elemento = event.target;
-
-    if (elemento.tagName === 'A') {
-        return;
-    }
-
-    if (elemento.tagName === 'TD' || elemento.tagName === 'TH') {
-        seleccionarFila(elemento.parentElement);
-    }
+// Cada fila escucha sus clics. El botón con el nombre de la ruta permite
+// llegar con el tabulador: al pulsar Enter sobre él se produce un click
+// que sube hasta la fila, así que también funciona con teclado.
+filas.forEach(function (fila) {
+    fila.addEventListener('click', function () {
+        seleccionarFila(fila);
+    });
 });
-
-tbody.addEventListener('keydown', function (event) {
-  if (event.key === 'Enter' && event.target.classList.contains('rutas-fila')) {
-    seleccionarFila(event.target);
-  }
-});
-
-function aplicarContraste(activo) {
-    contrasteActivo = activo;
-
-    if (activo) {
-        document.body.classList.add('alto-contraste');
-        btnContraste.setAttribute('aria-pressed', 'true');
-        localStorage.setItem('altoContraste', 'true');
-    } else {
-        document.body.classList.remove('alto-contraste');
-        btnContraste.setAttribute('aria-pressed', 'false');
-        localStorage.setItem('altoContraste', 'false');
-    }
-}
 
 function cambiarContraste() {
-  aplicarContraste(!contrasteActivo);
-}
+    contrasteActivo = !contrasteActivo;
 
-// Recuperar preferencia guardada al cargar
-if (localStorage.getItem('altoContraste') === 'true') {
-  aplicarContraste(true);
+    if (contrasteActivo) {
+        document.body.setAttribute('class', 'alto-contraste');
+    } else {
+        document.body.removeAttribute('class');
+    }
 }
 
 function gestionarLectura() {
-    if (!('speechSynthesis' in window)) {
-    alert('Tu navegador no soporta la lectura en voz alta.');
-    return;
+    if (!window.speechSynthesis) {
+        alert('Tu navegador no soporta la lectura en voz alta.');
+        return;
     }
 
+    // Si ya está leyendo, el mismo botón detiene la lectura
     if (window.speechSynthesis.speaking) {
-    window.speechSynthesis.cancel();
-    btnLectura.setAttribute('aria-pressed', 'false');
-    return;
+        window.speechSynthesis.cancel();
+        return;
     }
 
     const textoIntro = document.querySelector('.rutas-intro').textContent;
-    const textoResumen = outputResumen.textContent;
-    const locucion = new SpeechSynthesisUtterance(`${textoIntro}. ${textoResumen}`);
+    const locucion = new SpeechSynthesisUtterance(`${textoIntro}. ${outputResumen.textContent}`);
     locucion.lang = 'es-ES';
-
-    locucion.onend = function () {
-        btnLectura.setAttribute('aria-pressed', 'false');
-    };
-
-    btnLectura.setAttribute('aria-pressed', 'true');
     window.speechSynthesis.speak(locucion);
 }
 
-nav.addEventListener('click', function (event) {
-    switch (event.target.id) {
-        case 'btn-contraste':
-            cambiarContraste();
-            break;
-        case 'btn-lectura':
-            gestionarLectura();
-            break;
-    }
-});
+btnContraste.addEventListener('click', cambiarContraste);
+btnLectura.addEventListener('click', gestionarLectura);
 
+
+// Estado inicial de la página 
 aplicarFiltros();
 seleccionarFila(filas[0]);

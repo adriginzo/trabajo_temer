@@ -13,8 +13,6 @@
     <link rel="stylesheet" href="../CSS/global.css">
     <link rel="stylesheet" href="../CSS/rutas.css">
     <link rel="icon" href="../assets/img/icon.jpg" type="image/jpeg">
-
-    <script src="../JS/rutas.js" defer></script>
 </head>
 
 <body>
@@ -23,13 +21,13 @@
         <h1>SendasCV - Turismo Sostenible</h1>
     </header>
 
-    <nav aria-label="Menú principal">
+    <nav>
         <a href="../index.html">Inicio</a>
         <a href="../HTML/rutas.html" class="activo">Catálogo de Rutas</a>
         <a href="../HTML/itinerario.html">Planificador de Escapada</a>
         <a href="../HTML/inscripcion.html">Inscripción Guiada</a>
-        <button type="button" id="btn-contraste" aria-pressed="false">Alto Contraste</button>
-        <button type="button" id="btn-lectura" aria-pressed="false">Escuchar Página</button>
+        <button type="button" id="btn-contraste">Alto Contraste</button>
+        <button type="button" id="btn-lectura">Escuchar Página</button>
     </nav>
 
     <main id="contenido-principal">
@@ -65,7 +63,7 @@
                 </fieldset>
 
                 <output id="rutas-resumen">Mostrando 6 de 6 rutas · 57 km</output>
-                <p id="rutas-sin-resultados" hidden>Ninguna ruta cumple el filtro</p>
+                <p id="rutas-sin-resultados">Ninguna ruta cumple el filtro</p>
             </form>
         </section>
 
@@ -88,8 +86,8 @@
                     </tr>
                 </thead>
                 <tbody id="rutas-cuerpo">
-                    <tr class="rutas-fila" tabindex="0" data-nombre="Pico Penyagolosa" data-provincia="castellon" data-km="12" data-desnivel="584" data-dificultad="3" data-afluencia="media" data-lat="40.2258" data-lon="-0.3492">
-                        <th scope="row">Pico Penyagolosa</th>
+                    <tr class="rutas-fila" data-nombre="Pico Penyagolosa" data-provincia="castellon" data-km="12" data-desnivel="584" data-dificultad="3" data-afluencia="media" data-lat="40.2258" data-lon="-0.3492">
+                        <th scope="row"><button type="button" class="rutas-btn-ruta">Pico Penyagolosa</button></th>
                         <td data-label="Provincia">Castellón</td>
                         <td data-label="Distancia (km)">12</td>
                         <td data-label="Desnivel (m)">584</td>
@@ -97,8 +95,8 @@
                         <td data-label="Afluencia">Media</td>
                         <td data-label="Salida guiada"><a href="inscripcion.html">Reservar</a></td>
                     </tr>
-                    <tr class="rutas-fila" tabindex="0" data-nombre="Desierto de las Palmas" data-provincia="castellon" data-km="9" data-desnivel="397" data-dificultad="2" data-afluencia="media" data-lat="40.0839" data-lon="0.0408">
-                        <th scope="row">Desierto de las Palmas</th>
+                    <tr class="rutas-fila" data-nombre="Desierto de las Palmas" data-provincia="castellon" data-km="9" data-desnivel="397" data-dificultad="2" data-afluencia="media" data-lat="40.0839" data-lon="0.0408">
+                        <th scope="row"><button type="button" class="rutas-btn-ruta">Desierto de las Palmas</button></th>
                         <td data-label="Provincia">Castellón</td>
                         <td data-label="Distancia (km)">9</td>
                         <td data-label="Desnivel (m)">397</td>
@@ -106,8 +104,8 @@
                         <td data-label="Afluencia">Media</td>
                         <td data-label="Salida guiada"><a href="inscripcion.html">Reservar</a></td>
                     </tr>
-                    <tr class="rutas-fila" tabindex="0" data-nombre="Parque Natural de L'Albufera" data-provincia="valencia" data-km="8" data-desnivel="15" data-dificultad="1" data-afluencia="alta" data-lat="39.3367" data-lon="-0.3181">
-                        <th scope="row">Parque Natural de L'Albufera</th>
+                    <tr class="rutas-fila" data-nombre="Parque Natural de L'Albufera" data-provincia="valencia" data-km="8" data-desnivel="15" data-dificultad="1" data-afluencia="alta" data-lat="39.3367" data-lon="-0.3181">
+                        <th scope="row"><button type="button" class="rutas-btn-ruta">Parque Natural de L'Albufera</button></th>
                         <td data-label="Provincia">València</td>
                         <td data-label="Distancia (km)">8</td>
                         <td data-label="Desnivel (m)">15</td>
@@ -115,8 +113,8 @@
                         <td data-label="Afluencia">Alta</td>
                         <td data-label="Salida guiada"><a href="inscripcion.html">Reservar</a></td>
                     </tr>
-                    <tr class="rutas-fila" tabindex="0" data-nombre="Puentes Colgantes de Chulilla" data-provincia="valencia" data-km="11" data-desnivel="300" data-dificultad="2" data-afluencia="alta" data-lat="39.6599" data-lon="-0.8915">
-                        <th scope="row">Puentes Colgantes de Chulilla</th>
+                    <tr class="rutas-fila" data-nombre="Puentes Colgantes de Chulilla" data-provincia="valencia" data-km="11" data-desnivel="300" data-dificultad="2" data-afluencia="alta" data-lat="39.6599" data-lon="-0.8915">
+                        <th scope="row"><button type="button" class="rutas-btn-ruta">Puentes Colgantes de Chulilla</button></th>
                         <td data-label="Provincia">València</td>
                         <td data-label="Distancia (km)">11</td>
                         <td data-label="Desnivel (m)">300</td>
@@ -124,8 +122,8 @@
                         <td data-label="Afluencia">Alta</td>
                         <td data-label="Salida guiada"><a href="inscripcion.html">Reservar</a></td>
                     </tr>
-                    <tr class="rutas-fila" tabindex="0" data-nombre="Carrascal de la Font Roja" data-provincia="alicante" data-km="10" data-desnivel="359" data-dificultad="2" data-afluencia="baja" data-lat="38.6639" data-lon="-0.5414">
-                        <th scope="row">Carrascal de la Font Roja</th>
+                    <tr class="rutas-fila" data-nombre="Carrascal de la Font Roja" data-provincia="alicante" data-km="10" data-desnivel="359" data-dificultad="2" data-afluencia="baja" data-lat="38.6639" data-lon="-0.5414">
+                        <th scope="row"><button type="button" class="rutas-btn-ruta">Carrascal de la Font Roja</button></th>
                         <td data-label="Provincia">Alicante</td>
                         <td data-label="Distancia (km)">10</td>
                         <td data-label="Desnivel (m)">359</td>
@@ -133,8 +131,8 @@
                         <td data-label="Afluencia">Baja</td>
                         <td data-label="Salida guiada"><a href="inscripcion.html">Reservar</a></td>
                     </tr>
-                    <tr class="rutas-fila" tabindex="0" data-nombre="Parque Natural de Serra Gelada" data-provincia="alicante" data-km="7" data-desnivel="438" data-dificultad="3" data-afluencia="baja" data-lat="38.5633" data-lon="-0.0497">
-                        <th scope="row">Parque Natural de Serra Gelada</th>
+                    <tr class="rutas-fila" data-nombre="Parque Natural de Serra Gelada" data-provincia="alicante" data-km="7" data-desnivel="438" data-dificultad="3" data-afluencia="baja" data-lat="38.5633" data-lon="-0.0497">
+                        <th scope="row"><button type="button" class="rutas-btn-ruta">Parque Natural de Serra Gelada</button></th>
                         <td data-label="Provincia">Alicante</td>
                         <td data-label="Distancia (km)">7</td>
                         <td data-label="Desnivel (m)">438</td>
@@ -170,6 +168,8 @@
     <footer>
         <p>SendasCV - Proyecto TEMER 2026 (UPV)</p>
     </footer>
+
+    <script src="../JS/rutas.js"></script>
 
 </body>
 </html>
