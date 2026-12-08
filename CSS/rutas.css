@@ -1,98 +1,78 @@
-#contenido-principal {
-  --rutas-verde: #1b5e20;
-  --rutas-verde-claro: #e8f5e9;
-  --rutas-fondo: white;
-  --rutas-fondo-suave: #f0f4f0;
-  --rutas-borde: #3c3c3c;
-  --rutas-aviso: #a33f1f;
+.rutas-intro {
+    width: 100%;
+    margin-bottom: 15px;
 }
 
-body.alto-contraste #contenido-principal {
-  --rutas-verde: yellow;
-  --rutas-verde-claro: #111111;
-  --rutas-fondo: black;
-  --rutas-fondo-suave: #111111;
-  --rutas-borde: yellow;
-  --rutas-aviso: yellow;
-}
-
-.rutas-intro,
-.rutas-filtros,
-.rutas-catalogo{
-  width: 100%;
-  box-sizing: border-box;
-  border: 2px solid var(--rutas-borde);
-  padding: 15px;
-  margin-bottom: 20px;
-  background-color: var(--rutas-fondo);
+/* Bloque 1: Filtros de provincia y afluencia */
+.rutas-filtros {
+    width: 100%;
+    margin-bottom: 20px;
+    border: 2px solid #1b5e20;
+    background-color: white;
+    padding: 15px;
+    box-sizing: border-box;
 }
 
 .rutas-filtros fieldset {
-  display: inline-block;
-  vertical-align: top;
-  margin: 0 15px 15px 0;
-  padding: 10px 15px;
-  border: 1px solid var(--rutas-borde);
+    display: inline-block;
+    border: 1px solid #1b5e20;
+    padding: 10px 15px;
+    margin-right: 15px;
+    margin-bottom: 15px;
 }
 
 .rutas-filtros legend {
-  font-weight: bold;
-  color: var(--rutas-verde);
-  padding: 0 5px;
+    color: #1b5e20;
+    font-weight: bold;
+    padding: 0px 5px;
 }
 
 .rutas-filtros label {
-  margin-right: 12px;
-  cursor: pointer;
+    margin-right: 12px;
 }
 
 .rutas-filtros input:checked + label {
-  font-weight: bold;
-  color: var(--rutas-verde);
+    color: #1b5e20;
+    font-weight: bold;
 }
 
 #rutas-resumen {
-  display: inline-block;
-  background-color: var(--rutas-verde-claro);
-  border: 1px solid var(--rutas-verde);
-  padding: 6px 12px;
-  font-weight: bold;
-  margin-top: 5px;
+    display: inline-block;
+    background-color: #e8f5e9;
+    border: 2px solid #1b5e20;
+    padding: 6px 12px;
+    font-weight: bold;
 }
 
 #rutas-sin-resultados {
-    border-left: 4px solid var(--rutas-aviso);
-    color: var(--rutas-aviso);
-    padding-left: 10px;
-    font-weight: bold;
+    display: none;
     margin-top: 10px;
+    color: #b71c1c;
+    font-weight: bold;
 }
 
+/* Bloque 2: Tabla de rutas y mapa */
 .rutas-catalogo {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
+    width: 100%;
+    margin-bottom: 20px;
+    border: 2px solid #1b5e20;
+    background-color: white;
+    padding: 15px;
+    box-sizing: border-box;
 }
 
 .rutas-tabla-contenedor {
     width: 58%;
-    overflow-x: auto;
-}
-
-.rutas-mapa {
-    width: 38%;
-}
-
-.rutas-mapa h3 {
-    color: var(--rutas-verde);
-    margin-top: 0;
+    overflow: auto;
 }
 
 #rutas-tabla {
     width: 100%;
     border-collapse: collapse;
-    table-layout: fixed;
 }
 
 #rutas-tabla caption {
@@ -106,75 +86,96 @@ body.alto-contraste #contenido-principal {
     padding: 10px 8px;
     text-align: left;
     font-size: 14px;
-    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
 #rutas-tabla thead th {
-    background-color: var(--rutas-verde);
-    color: var(--rutas-fondo);
+    background-color: #1b5e20;
+    color: white;
 }
 
 #rutas-tabla thead th button {
     background-color: transparent;
-    color: var(--rutas-fondo);
+    border: 1px solid white;
+    color: white;
     font-family: Arial, sans-serif;
     font-size: 14px;
     font-weight: bold;
-    border: 1px solid var(--rutas-fondo);
     padding: 4px 8px;
-    cursor: pointer;
+}
+
+/* Flecha de orden: rutas.js pone la clase orden-asc u orden-desc */
+#rutas-tabla thead th.orden-asc::after {
+    content: " ▲";
+}
+
+#rutas-tabla thead th.orden-desc::after {
+    content: " ▼";
+}
+
+/* Nombre de la ruta como botón para poder llegar con el teclado */
+.rutas-btn-ruta {
+    background-color: transparent;
+    border: none;
+    color: inherit;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    padding: 0px;
 }
 
 #rutas-tabla tbody tr {
-  border-bottom: 1px solid var(--rutas-borde);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+    border-bottom: 1px solid #3c3c3c;
+    transition: background-color 0.2s;
 }
 
 #rutas-tabla tbody tr:hover {
-  background-color: var(--rutas-fondo-suave);
-}
-
-#rutas-tabla tbody tr:focus {
-  outline: 2px solid var(--rutas-verde);
-  outline-offset: -2px;
+    background-color: #f0f4f0;
 }
 
 #rutas-tabla tbody tr.rutas-fila-activa {
-  background-color: var(--rutas-verde);
-  color: var(--rutas-fondo);
+    background-color: #1b5e20;
+    color: white;
 }
 
-#rutas-tabla tbody tr.rutas-fila-activa a {
-  color: var(--rutas-fondo);
-  font-weight: bold;
-}
 #rutas-tabla tr[data-afluencia="alta"] td[data-label="Afluencia"] {
-    color: var(--rutas-aviso);
+    color: #b71c1c;
     font-weight: bold;
 }
 
-#rutas-tabla tbody tr.rutas-fila-activa[data-afluencia="alta"] td[data-label="Afluencia"] {
-  color: var(--rutas-fondo);
+#rutas-tabla tbody tr.rutas-fila-activa a,
+#rutas-tabla tbody tr.rutas-fila-activa td[data-label="Afluencia"] {
+    color: white;
+    font-weight: bold;
 }
 
 #rutas-tabla tfoot {
-  font-weight: bold;
-  border-top: 3px solid var(--rutas-borde);
+    border-top: 3px solid #1b5e20;
+    font-weight: bold;
 }
 
+.rutas-mapa {
+    width: 38%;
+}
+
+.rutas-mapa h3 {
+    margin-top: 0;
+    color: #1b5e20;
+}
 
 .rutas-mapa iframe {
-  display: block;
-  width: 100%;
-  border: 2px solid var(--rutas-borde);
-  box-sizing: border-box;
+    display: block;
+    width: 100%;
+    border: 2px solid black;
+    box-sizing: border-box;
 }
 
+/* Pantallas pequeñas: tabla y mapa uno debajo del otro */
 @media (max-width: 768px) {
     .rutas-filtros fieldset {
         display: block;
-        margin-right: 0;
+        margin-right: 0px;
     }
 
     .rutas-tabla-contenedor,
@@ -182,9 +183,43 @@ body.alto-contraste #contenido-principal {
         width: 100%;
     }
 
-    /* En pantallas pequeñas la tabla conserva un ancho mínimo
-       y su contenedor muestra una barra de desplazamiento horizontal */
     #rutas-tabla {
         min-width: 650px;
     }
+}
+
+/* Alto contraste */
+body.alto-contraste .rutas-filtros,
+body.alto-contraste .rutas-catalogo,
+body.alto-contraste #rutas-resumen,
+body.alto-contraste #rutas-tabla tbody tr {
+    background-color: #111111;
+    border-color: yellow;
+    color: yellow;
+}
+
+body.alto-contraste .rutas-filtros fieldset,
+body.alto-contraste .rutas-filtros legend,
+body.alto-contraste .rutas-filtros input:checked + label,
+body.alto-contraste #rutas-sin-resultados,
+body.alto-contraste #rutas-tabla tfoot,
+body.alto-contraste #rutas-tabla tr[data-afluencia="alta"] td[data-label="Afluencia"],
+body.alto-contraste .rutas-mapa iframe,
+body.alto-contraste .rutas-intro a,
+body.alto-contraste #rutas-tabla a {
+    border-color: yellow;
+    color: yellow;
+}
+
+body.alto-contraste #rutas-tabla thead th,
+body.alto-contraste #rutas-tabla tbody tr.rutas-fila-activa {
+    background-color: yellow;
+    color: black;
+}
+
+body.alto-contraste #rutas-tabla thead th button,
+body.alto-contraste #rutas-tabla tbody tr.rutas-fila-activa a,
+body.alto-contraste #rutas-tabla tbody tr.rutas-fila-activa td[data-label="Afluencia"] {
+    border-color: black;
+    color: black;
 }
