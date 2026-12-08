@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. MOTOR DE LECTURA AUTOMÁTICA (ACCESIBILIDAD)
+    // 1. MOTOR DE LECTURA AUTOMATICA
     const btnLectura = document.getElementById('btn-lectura');
     const contenidoPrincipal = document.getElementById('contenido-principal');
 
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnLectura.style.display = 'none';
     }
 
-    // 2. BOTÓN DE ALTO CONTRASTE (Cambio de estilo en el documento)
+    // 2. BOTON DE ALTO CONTRASTE
     const btnContraste = document.getElementById('btn-contraste');
     if (btnContraste) {
         btnContraste.addEventListener('click', () => {
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. MOSTRAR / OCULTAR CONSEJOS (Aparición y desaparición de elementos)
+    // 3. MOSTRAR/OCULTAR CONSEJOS
     const btnConsejos = document.getElementById('btn-consejos');
     const listaConsejos = document.getElementById('lista-consejos');
 
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. RESALTAR TARJETAS DE PROVINCIA AL PASAR EL RATÓN O ENFOCAR
+    // 4. RESALTAR TARJETAS PROVINCIA
     const tarjetas = document.querySelectorAll('.tarjeta-provincia');
     tarjetas.forEach((tarjeta) => {
         tarjeta.addEventListener('mouseover', () => {
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 5. ZOOM EN EL MAPA METEOROLÓGICO POR CIUDAD (dataset + cambio de atributo src)
+    // 5. ZOOM MAPA CIUDAD
     const botonesTiempo = document.querySelectorAll('.btn-tiempo');
     const iframeTiempo = document.getElementById('iframe-tiempo');
 
