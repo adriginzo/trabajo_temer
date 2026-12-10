@@ -31,15 +31,15 @@ function aplicarFiltros() {
         const cumpleAfluencia = !evitarSaturadas || fila.dataset.afluencia !== 'alta';
 
         if (cumpleProvincia && cumpleAfluencia) {
-            // Cadena vacía: la fila vuelve a su presentación por defecto
+            
             fila.style.display = '';
             visibles += 1;
             kmTotales += Number(fila.dataset.km);
         } else {
-            // display none: la fila desaparece y no ocupa espacio
+            
             fila.style.display = 'none';
 
-            // Si la fila seleccionada queda oculta, se quita la selección
+            
             if (fila === filaSeleccionada) {
                 fila.setAttribute('class', 'rutas-fila');
                 filaSeleccionada = null;
