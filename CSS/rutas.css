@@ -104,7 +104,7 @@
     padding: 4px 8px;
 }
 
-/* Flecha de orden: rutas.js pone la clase orden-asc u orden-desc */
+/* Flecha de orden, el fichero rutas.js pone la clase orden-asc u orden-desc */
 #rutas-tabla thead th.orden-asc::after {
     content: " ▲";
 }

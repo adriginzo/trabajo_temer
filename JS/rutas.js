@@ -12,7 +12,7 @@ const filas = document.querySelectorAll('.rutas-fila');
 const botonesOrden = document.querySelectorAll('#rutas-tabla thead button');
 const cabeceras = document.querySelectorAll('#rutas-tabla thead th');
 
-// ---------- Variables de estado ----------
+
 let filaSeleccionada = null;
 let contrasteActivo = false;
 let criterioOrden = '';
@@ -57,7 +57,7 @@ function aplicarFiltros() {
     }
 }
 
-// El evento input salta cada vez que cambia un control del formulario
+
 formFiltros.addEventListener('input', aplicarFiltros);
 
 
@@ -123,7 +123,6 @@ function actualizarMapa(fila) {
     const lat = Number(fila.dataset.lat);
     const lon = Number(fila.dataset.lon);
 
-    // Recuadro del mapa alrededor del punto de inicio de la ruta
     const oeste = (lon - 0.05).toFixed(4);
     const este = (lon + 0.05).toFixed(4);
     const sur = (lat - 0.03).toFixed(4);
@@ -134,7 +133,7 @@ function actualizarMapa(fila) {
 }
 
 function seleccionarFila(fila) {
-    // Se quita el resaltado de la fila anterior
+
     if (filaSeleccionada) {
         filaSeleccionada.setAttribute('class', 'rutas-fila');
     }
@@ -144,9 +143,6 @@ function seleccionarFila(fila) {
     actualizarMapa(fila);
 }
 
-// Cada fila escucha sus clics. El botón con el nombre de la ruta permite
-// llegar con el tabulador: al pulsar Enter sobre él se produce un click
-// que sube hasta la fila, así que también funciona con teclado.
 filas.forEach(function (fila) {
     fila.addEventListener('click', function () {
         seleccionarFila(fila);
