@@ -1,12 +1,11 @@
-/***** INICIO DECLARACIÓN DE VARIABLES GLOBALES *****/
-
-// Cajas destino (igual que tapetes en solitario.js)
+//======================================================================================
+//cajas destino
 let caja_banco = document.getElementById("banco");
 let caja_dia1  = document.getElementById("dia1");
 let caja_dia2  = document.getElementById("dia2");
 let caja_dia3  = document.getElementById("dia3");
 
-// Contadores
+//counters
 let cont_banco = document.getElementById("cont_banco");
 let cont_dia1  = document.getElementById("cont_dia1");
 let cont_dia2  = document.getElementById("cont_dia2");
@@ -16,7 +15,7 @@ let cont_rutas = document.getElementById("cont_rutas");
 let cont_km    = document.getElementById("cont_km");
 let cont_co2   = document.getElementById("cont_co2");
 
-// Lista de zonas donde se puede soltar
+//zonas donde se puede soltar
 let zonas_destino = [caja_banco, caja_dia1, caja_dia2, caja_dia3];
 
 for (let i = 0; i < zonas_destino.length; i++) {
@@ -26,7 +25,7 @@ for (let i = 0; i < zonas_destino.length; i++) {
     zonas_destino[i].ondrop      = soltar;
 }
 
-// Asignar evento ondragstart a todas las fichas de ruta
+//asignar ondragstart a las fichas de ruta
 let fichas = document.querySelectorAll(".ficha-ruta");
 
 for (let i = 0; i < fichas.length; i++) {
@@ -35,14 +34,12 @@ for (let i = 0; i < fichas.length; i++) {
     fichas[i].ondragend   = function() {};
 }
 
-/***** FIN DECLARACIÓN DE VARIABLES GLOBALES *****/
+//======================================================================================
 
 
-// Botón reiniciar
+//boton de reinicio
 document.getElementById("reset").onclick = reiniciar_plan;
 
-
-// Funciones de Drag & Drop (mismo patrón que solitario.js)
 function al_mover(e) {
     e.dataTransfer.setData("text/plain", e.target.id);
 }
@@ -54,10 +51,8 @@ function soltar(e) {
     let ruta = document.getElementById(ruta_id);
     if (!ruta) return;
 
-    // Añadir la ficha a la caja donde se ha soltado
     this.appendChild(ruta);
 
-    // Recalcular todos los contadores
     actualizar_contadores();
 }
 
@@ -87,7 +82,7 @@ function actualizar_contadores() {
         }
     }
 
-    // Estimación: 0.15 kg de CO2 ahorrado por cada km hecho sin coche
+    // ahorras 0.15kg de CO2 por cada km que no haces con un coche
     let total_co2 = (total_km * 0.15).toFixed(1);
 
     set_contador(cont_rutas, total_rutas);
